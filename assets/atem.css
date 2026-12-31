@@ -1,0 +1,53 @@
+/* ==========================================================================
+   emi.atmet · „Eine Linie, die zur Ruhe kommt"
+   Alles auf der Seite folgt EINEM Atem: 4 s ein, 6 s aus.
+   Regeln: nichts bewegt sich hinter Text, in Gesichtern, am Formular oder bei
+   den Sicherheitshinweisen. Ohne JavaScript und bei „Bewegung reduzieren"
+   steht alles fertig da. Abschaltbar über .atem-schalter (Klasse .atem-still).
+   ========================================================================== */
+:root{--atemzug:10s;}
+@keyframes atem-ring{0%,100%{transform:scale(1);opacity:var(--o1);}40%{transform:scale(var(--weit));opacity:var(--o2);}}
+
+/* --- Linie: Pfad kommt aus atem.js, im HTML steht ein fertiger Ruhezustand --- */
+.linie{display:block;width:100%;height:var(--linie-h,72px);overflow:visible;color:var(--clay);pointer-events:none;}
+.linie path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+
+/* --- Bogen mit Atemringen --- */
+.bogen{position:relative;isolation:isolate;}
+.bogen .ring{position:absolute;inset:0;z-index:-1;border:1.5px solid var(--clay);border-radius:210px 210px 20px 20px;transform-origin:50% 62%;opacity:var(--o1);pointer-events:none;}
+.bogen .ring:nth-of-type(1){--weit:1.05;--o1:.0;--o2:.5;}
+.bogen .ring:nth-of-type(2){--weit:1.105;--o1:.0;--o2:.3;}
+.bogen .ring:nth-of-type(3){--weit:1.165;--o1:.0;--o2:.16;}
+.js .bogen.lebt .ring{animation:atem-ring var(--atemzug) cubic-bezier(.42,0,.4,1) infinite;}
+.bogen.ruht .ring{transform:scale(var(--weit));opacity:var(--o2);}
+.js.atem-still .bogen.lebt .ring{animation-play-state:paused;}
+
+/* --- Schalter „Bewegung anhalten" --- */
+.atem-schalter{display:none;align-items:center;gap:9px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:500 13px/1 var(--sans);color:var(--ink-soft);}
+.js .atem-schalter{display:inline-flex;}
+.atem-schalter i{width:10px;height:11px;border:solid currentColor;border-width:0 2.5px;flex:none;}
+.atem-still .atem-schalter i{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;}
+.atem-schalter:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+
+/* --- Zitatband: Emis Bogen öffnet sich wie ein tiefer Atemzug --- */
+.cine{background:var(--espresso);}
+.cine .bg{top:0;bottom:0;}
+.js .cine.oeffnet .bg{--z:calc(1 - var(--p,1));
+  clip-path:inset(calc(var(--z)*9%) calc(var(--z)*var(--schmal,35%)) calc(var(--z)*9%) round calc(var(--z)*60vw) calc(var(--z)*60vw) calc(var(--z)*22px) calc(var(--z)*22px));}
+@media (max-width:900px){.cine{--schmal:12%;}}
+
+/* --- Bilder setzen sich beim Ankommen --- */
+.js .reveal .setzt img{transform:scale(1.07);transition:transform 1.8s var(--ease);}
+.js .reveal.in .setzt img{transform:none;}
+
+/* --- Zeichnet sich mit dem Scrollen (--p 0…1) --- */
+.js .zeichnet{clip-path:inset(-20px calc((1 - var(--p,1))*100%) -20px 0);}
+.js .zeichnet.hoch{clip-path:inset(0 -20px calc((1 - var(--p,1))*100%) -20px);}
+
+@media (prefers-reduced-motion:reduce){
+  .js .bogen .ring{animation:none!important;transform:scale(var(--weit));opacity:var(--o2);}
+  .js .cine.oeffnet .bg,.js .zeichnet,.js .zeichnet.hoch{clip-path:none;}
+  .js .reveal .setzt img{transform:none;}
+  .js .atem-schalter{display:none;}
+}
+@media print{.linie,.ring,.atem-schalter,.mit{display:none!important;}.cine .bg{clip-path:none!important;}}

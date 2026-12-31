@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<!--
+  emi.atmet · Breathwork Ausbildung Leipzig · Lechcode-DEMO (ANFRAGE)
+  Inhalte-Freigabe JA → Inhalte überarbeitet (Emis Wunsch), Fakten aus INVENTAR.md.
+  Token-Block identisch zu index.html (Sync-Hinweis in _projekt/CLAUDE.md-Übergabe).
+  LIVE · emi-atmet.de. Preise/Termine ggf. aktualisieren; Rouven-Foto: Einverständnis vor Go-Live bestätigt.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');if(location.search.indexOf('foto')>-1)document.documentElement.classList.add('foto');</script>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Breathwork Ausbildung Leipzig | Facilitator werden · emi.atmet</title>
+  <meta name="description" content="Breathwork Ausbildung in Leipzig: Werde Facilitator nach Art of Breath Standard. Traumasensible Atemarbeit, Nervensystem & Prozessbegleitung. Start Januar 2027, jetzt Erstgespräch." />
+  <meta property="og:title" content="Breathwork Ausbildung Leipzig · werde Facilitator · emi.atmet" />
+  <meta property="og:description" content="Lerne, tiefe Atemprozesse sicher und traumasensibel zu begleiten. Ausbildung nach Art of Breath Standard, Start Januar 2027 in Leipzig." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:url" content="https://lechcode.github.io/emi-atmet-atem-vorschau/breathwork-ausbildung.html" />
+  <meta property="og:image" content="https://lechcode.github.io/emi-atmet-atem-vorschau/assets/og-ausbildung.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#2A2521" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F5EFE7'/%3E%3Cpath d='M16 7c2.8 2.2 4.4 5 4.4 8.2 0 2.6-1.9 4.6-4.4 4.6s-4.4-2-4.4-4.6C11.6 12 13.2 9.2 16 7z' fill='none' stroke='%23B4694E' stroke-width='1.6'/%3E%3Cpath d='M7 22c2.6-1.5 5.8-1.5 9-1.5s6.4 0 9 1.5' fill='none' stroke='%238A9A82' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+/* ============================================================
+   emi.atmet · lokal gehostete Schriften (Deutsch-Subset)
+   Newsreader (Serif, Headlines + poetische Kursive)
+   Instrument Sans (Fließtext, Labels)
+   DSGVO: KEINE Verbindung zu Google/Drittservern.
+   ============================================================ */
+
+/* — Newsreader (Serif) — */
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/newsreader-500.woff2) format('woff2');}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/newsreader-600.woff2) format('woff2');}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/newsreader-400i.woff2) format('woff2');}
+
+/* — Instrument Sans (Fließtext) — */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-sans-400.woff2) format('woff2');}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/instrument-sans-500.woff2) format('woff2');}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/instrument-sans-600.woff2) format('woff2');}
+
+/* — Fallback-Metriken gegen Layout-Shift (size-adjust genähert; in QA gegen CLS geprüft) — */
+@font-face{font-family:'Newsreader Fallback';src:local('Georgia'),local('Times New Roman');ascent-override:92%;descent-override:24%;line-gap-override:0%;size-adjust:103%;}
+@font-face{font-family:'Instrument Fallback';src:local('Arial'),local('Helvetica Neue');ascent-override:95%;descent-override:24%;line-gap-override:0%;size-adjust:99%;}
+/* ==========================================================================
+   emi.atmet · „Eine Linie, die zur Ruhe kommt"
+   Alles auf der Seite folgt EINEM Atem: 4 s ein, 6 s aus.
+   Regeln: nichts bewegt sich hinter Text, in Gesichtern, am Formular oder bei
+   den Sicherheitshinweisen. Ohne JavaScript und bei „Bewegung reduzieren"
+   steht alles fertig da. Abschaltbar über .atem-schalter (Klasse .atem-still).
+   ========================================================================== */
+:root{--atemzug:10s;}
+@keyframes atem-ring{0%,100%{transform:scale(1);opacity:var(--o1);}40%{transform:scale(var(--weit));opacity:var(--o2);}}
+
+/* --- Linie: Pfad kommt aus atem.js, im HTML steht ein fertiger Ruhezustand --- */
+.linie{display:block;width:100%;height:var(--linie-h,72px);overflow:visible;color:var(--clay);pointer-events:none;}
+.linie path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+
+/* --- Bogen mit Atemringen --- */
+.bogen{position:relative;isolation:isolate;}
+.bogen .ring{position:absolute;inset:0;z-index:-1;border:1.5px solid var(--clay);border-radius:210px 210px 20px 20px;transform-origin:50% 62%;opacity:var(--o1);pointer-events:none;}
+.bogen .ring:nth-of-type(1){--weit:1.05;--o1:.0;--o2:.5;}
+.bogen .ring:nth-of-type(2){--weit:1.105;--o1:.0;--o2:.3;}
+.bogen .ring:nth-of-type(3){--weit:1.165;--o1:.0;--o2:.16;}
+.js .bogen.lebt .ring{animation:atem-ring var(--atemzug) cubic-bezier(.42,0,.4,1) infinite;}
+.bogen.ruht .ring{transform:scale(var(--weit));opacity:var(--o2);}
+.js.atem-still .bogen.lebt .ring{animation-play-state:paused;}
+
+/* --- Schalter „Bewegung anhalten" --- */
+.atem-schalter{display:none;align-items:center;gap:9px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:500 13px/1 var(--sans);color:var(--ink-soft);}
+.js .atem-schalter{display:inline-flex;}
+.atem-schalter i{width:10px;height:11px;border:solid currentColor;border-width:0 2.5px;flex:none;}
+.atem-still .atem-schalter i{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;}
+.atem-schalter:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+
+/* --- Zitatband: Emis Bogen öffnet sich wie ein tiefer Atemzug --- */
+.cine{background:var(--espresso);}
+.cine .bg{top:0;bottom:0;}
+.js .cine.oeffnet .bg{--z:calc(1 - var(--p,1));
+  clip-path:inset(calc(var(--z)*9%) calc(var(--z)*var(--schmal,35%)) calc(var(--z)*9%) round calc(var(--z)*60vw) calc(var(--z)*60vw) calc(var(--z)*22px) calc(var(--z)*22px));}
+@media (max-width:900px){.cine{--schmal:12%;}}
+
+/* --- Bilder setzen sich beim Ankommen --- */
+.js .reveal .setzt img{transform:scale(1.07);transition:transform 1.8s var(--ease);}
+.js .reveal.in .setzt img{transform:none;}
+
+/* --- Zeichnet sich mit dem Scrollen (--p 0…1) --- */
+.js .zeichnet{clip-path:inset(-20px calc((1 - var(--p,1))*100%) -20px 0);}
+.js .zeichnet.hoch{clip-path:inset(0 -20px calc((1 - var(--p,1))*100%) -20px);}
+
+@media (prefers-reduced-motion:reduce){
+  .js .bogen .ring{animation:none!important;transform:scale(var(--weit));opacity:var(--o2);}
+  .js .cine.oeffnet .bg,.js .zeichnet,.js .zeichnet.hoch{clip-path:none;}
+  .js .reveal .setzt img{transform:none;}
+  .js .atem-schalter{display:none;}
+}
+@media print{.linie,.ring,.atem-schalter,.mit{display:none!important;}.cine .bg{clip-path:none!important;}}
+</style>
+  <link rel="preload" as="image" href="assets/img/ausb-hero-780.webp" imagesrcset="assets/img/ausb-hero-520.webp 520w, assets/img/ausb-hero-780.webp 780w, assets/img/ausb-hero-1040.webp 1040w" imagesizes="(max-width:900px) 92vw, 440px" type="image/webp">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Breathwork Ausbildung · Facilitator nach Art of Breath Standard",
+    "description": "Ausbildung zum Breathwork Facilitator in Leipzig: traumasensible Atemarbeit, Nervensystem, Prozessbegleitung und Facilitation-Skills.",
+    "provider": { "@type": "ProfessionalService", "name": "emi.atmet · Emily Müller", "url": "https://emi-atmet.de/" },
+    "url": "https://emi-atmet.de/breathwork-ausbildung/",
+    "inLanguage": "de",
+    "locationCreated": { "@type": "City", "name": "Leipzig" }
+  }
+  </script>
+
+  <style>
+  :root{
+    --paper:#F5EFE7; --paper-2:#EFE7DB; --sand:#E8DCCB; --white:#FBF8F3;
+    --espresso:#2A2521; --espresso-2:#211d19;
+    --ink:#2C2824; --ink-soft:#5C534A; --ink-faint:#726757;
+    --clay:#B4694E; --clay-deep:#9A5238; --clay-soft:#EBD7CC;
+    --sage:#8A9A82; --sage-deep:#54654C; --sage-soft:#E1E7DC;
+    --mocha:#A47864; --mocha-soft:#EADFD3;
+    --line:rgba(44,40,36,.12); --line-2:rgba(44,40,36,.20); --line-d:rgba(245,239,231,.14);
+    --serif:"Newsreader","Newsreader Fallback",Georgia,"Times New Roman",serif;
+    --sans:"Instrument Sans","Instrument Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --radius:16px; --radius-lg:24px; --radius-sm:11px; --pill:999px; --nav-h:66px;
+    --step--1:clamp(13px,.3vw + 12.3px,14px); --step-0:clamp(16px,.35vw + 15.1px,17.5px);
+    --step-1:clamp(18px,.7vw + 16.2px,21px); --step-2:clamp(21px,1.2vw + 18px,26px);
+    --step-3:clamp(25px,2.1vw + 19px,34px); --step-4:clamp(30px,3.4vw + 18.5px,46px);
+    --step-5:clamp(34px,5vw + 16px,60px);
+    --lh-tight:1.06; --lh-snug:1.17; --lh-body:1.68; --lh-relaxed:1.78;
+    --ls-display:-.018em; --ls-h2:-.012em; --ls-label:.15em;
+    --sp-2:clamp(14px,1.6vw,18px); --sp-3:clamp(20px,2.4vw,28px); --sp-4:clamp(30px,3.6vw,42px);
+    --sp-5:clamp(44px,5.5vw,66px); --sp-6:clamp(62px,9vw,120px);
+    --shadow:0 2px 6px -3px rgba(44,36,28,.14), 0 26px 52px -30px rgba(44,36,28,.30);
+    --shadow-soft:0 1px 3px -1px rgba(44,36,28,.10), 0 18px 40px -26px rgba(44,36,28,.24);
+    --ease:cubic-bezier(.22,.61,.36,1); --focus:0 0 0 3px rgba(180,105,78,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px);-webkit-text-size-adjust:100%;}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--step-0);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overflow-x:clip;}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:var(--lh-snug);letter-spacing:var(--ls-h2);text-wrap:balance;color:var(--ink);}
+  em{font-style:italic;} a{color:inherit;text-decoration:none;} img,svg,picture{display:block;max-width:100%;} picture{display:block;}
+  p{text-wrap:pretty;}
+  h2.sec-h3{font-size:var(--step-3);margin-top:var(--sp-2);font-weight:500;}
+  h2.sec-h4{font-size:var(--step-4);margin-top:var(--sp-2);font-weight:500;}
+  ::selection{background:rgba(180,105,78,.20);}
+  :focus-visible{outline:none;box-shadow:var(--focus);border-radius:6px;}
+  .wrap{width:min(1140px,92vw);margin-inline:auto;} .wrap-n{width:min(920px,92vw);margin-inline:auto;}
+  section{padding:var(--sp-6) 0;position:relative;} .center{text-align:center;margin-inline:auto;}
+  .skip{position:absolute;left:-999px;top:0;background:var(--clay-deep);color:#fff;padding:12px 18px;border-radius:0 0 10px 0;z-index:200;} .skip:focus{left:0;}
+  .eyebrow{font-family:var(--sans);font-weight:600;font-size:var(--step--1);letter-spacing:var(--ls-label);text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;color:var(--clay-deep);}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--sage-deep);flex:none;}
+  .sec-head{max-width:60ch;margin-bottom:var(--sp-5);}
+  .sec-head h2{font-size:var(--step-4);margin-top:var(--sp-2);font-weight:500;}
+  .sec-head .lead{font-size:var(--step-1);margin-top:var(--sp-3);line-height:var(--lh-relaxed);color:var(--ink-soft);max-width:56ch;}
+  .btn{display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:none;background:var(--clay-deep);color:#fff;font-family:var(--sans);font-weight:600;font-size:15.5px;padding:14px 26px;border-radius:var(--pill);box-shadow:0 14px 26px -14px rgba(154,82,56,.7);transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .2s;white-space:nowrap;}
+  .btn:hover{transform:translateY(-2px);background:#8a482f;box-shadow:0 20px 34px -16px rgba(154,82,56,.8);}
+  .btn:active{transform:translateY(0);transition-duration:.08s;}
+  .btn .arr{transition:transform .25s var(--ease);} .btn:hover .arr{transform:translateX(4px);}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(245,239,231,.4);box-shadow:none;font-weight:500;}
+  .btn-ghost:hover{background:rgba(245,239,231,.1);border-color:rgba(245,239,231,.7);box-shadow:none;transform:translateY(-2px);}
+  .btn-lg{padding:16px 30px;font-size:16.5px;}
+  .wm{display:inline-flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em;line-height:1;color:var(--ink);position:relative;z-index:120;}
+  .wm .lotus{width:32px;height:32px;flex:none;transition:transform .5s var(--ease);} .wm:hover .lotus{transform:rotate(-8deg) scale(1.07);} .wm .dot{color:var(--clay);}
+  .nav-divider{width:1px;height:22px;background:var(--line-2);flex:none;margin:0 2px;}
+
+  .nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(245,239,231,.82);backdrop-filter:saturate(150%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s;}
+  .nav.scrolled{border-bottom-color:transparent;background:rgba(245,239,231,.92);}
+  .nav-wave{position:absolute;left:0;bottom:-1px;width:100%;height:6px;color:var(--clay);opacity:0;transition:opacity .5s var(--ease);pointer-events:none;}
+  .nav.scrolled .nav-wave{opacity:.6;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:100%;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a:not(.btn){font-size:15px;letter-spacing:.01em;color:var(--ink-soft);font-weight:500;position:relative;padding:5px 0;transition:color .25s;}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--clay-deep);transform:scaleX(0);transform-origin:center;transition:transform .35s var(--ease);}
+  .nav-links a:not(.btn):hover,.nav-links a.active{color:var(--ink);} .nav-links a:not(.btn):hover::after,.nav-links a.active::after{transform:scaleX(1);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:13px 10px;z-index:120;}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.32s var(--ease);}
+  .nav-toggle span+span{margin-top:6px;}
+
+  /* HERO, dunkler Split-Hero (Text auf Espresso-Fläche, Gruppenfoto gerahmt daneben; nie Text auf Gesicht) */
+  .ahero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--espresso);
+    background-image:
+      radial-gradient(46vmax 40vmax at 92% 8%,rgba(180,105,78,.20),transparent 60%),
+      radial-gradient(50vmax 44vmax at 4% 98%,rgba(138,154,130,.14),transparent 62%);}
+  .ahero-wave{position:absolute;z-index:0;top:clamp(80px,17vh,168px);left:-6%;width:112%;height:auto;color:var(--clay);opacity:.15;pointer-events:none;}
+  .ahero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(30px,5vw,68px);align-items:center;
+    padding:calc(var(--nav-h) + clamp(30px,5vw,56px)) 0 var(--sp-6);}
+  .ahero .txt{max-width:42ch;}
+  .ahero .eyebrow{color:#E7C9A9;} .ahero .eyebrow::before{background:#E7C9A9;}
+  .ahero h1{font-size:var(--step-5);line-height:var(--lh-tight);letter-spacing:var(--ls-display);margin:var(--sp-2) 0 0;color:#fff;font-weight:600;max-width:15ch;}
+  .ahero h1 em{color:#EAC08E;font-weight:500;}
+  .ahero .ahero-lead{font-family:var(--serif);font-style:italic;font-size:clamp(18px,.9vw + 16px,23px);line-height:1.42;color:#ECD9C2;margin-top:var(--sp-3);padding-left:18px;border-left:2px solid rgba(234,192,142,.5);max-width:33ch;}
+  .ahero p:not(.ahero-lead){font-size:clamp(16.5px,.6vw + 15.4px,19px);line-height:1.62;color:rgba(255,255,255,.78);margin-top:var(--sp-3);max-width:46ch;}
+  .ahero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:var(--sp-4);}
+  .ahero .facts{display:flex;flex-wrap:wrap;row-gap:14px;margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid rgba(255,255,255,.18);}
+  .ahero .facts div{padding-right:clamp(18px,2vw,26px);margin-right:clamp(18px,2vw,26px);border-right:1px solid rgba(255,255,255,.16);}
+  .ahero .facts div:last-child{border-right:none;margin-right:0;padding-right:0;}
+  .ahero .facts div b{font-family:var(--serif);font-size:var(--step-2);color:#fff;display:block;line-height:1;}
+  .ahero .facts div span{font-size:13px;color:rgba(255,255,255,.72);margin-top:5px;display:block;}
+  .ahero .figure{position:relative;justify-self:center;width:100%;max-width:460px;}
+  .ahero .figure .frame{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:var(--radius-lg);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.6);outline:1px solid rgba(255,255,255,.08);}
+  .ahero .figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
+  .ahero .figure .cap{position:absolute;left:16px;bottom:16px;right:16px;font-size:13px;color:rgba(255,255,255,.92);
+    background:linear-gradient(180deg,transparent,rgba(30,26,22,.55));padding:26px 4px 4px;border-radius:0 0 12px 12px;}
+
+  .lead-block{max-width:62ch;} .lead-block p{font-size:var(--step-1);color:var(--ink-soft);line-height:var(--lh-relaxed);margin-top:var(--sp-3);}
+  .lead-block p strong{color:var(--ink);font-weight:600;}
+  .pull{font-family:var(--serif);font-size:var(--step-3);line-height:1.32;color:var(--ink);font-weight:500;max-width:24ch;}
+  .pull em{color:var(--clay-deep);}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);align-items:center;}
+  .begins{background:var(--paper-2);}
+
+  .areas{background:var(--espresso);color:var(--paper);}
+  .areas .sec-head h2{color:#fff;} .areas .sec-head .lead{color:rgba(245,239,231,.72);}
+  .area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .area{padding:30px 28px;border:1px solid rgba(245,239,231,.16);border-radius:var(--radius-lg);background:rgba(245,239,231,.05);transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease);}
+  .area:hover{transform:translateY(-4px);background:rgba(245,239,231,.08);border-color:rgba(245,239,231,.26);}
+  .area .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(138,154,130,.18);color:var(--sage);margin-bottom:18px;}
+  .area h3{color:#fff;font-size:var(--step-2);font-weight:600;}
+  .area ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px;}
+  .area li{color:rgba(245,239,231,.8);font-size:14.5px;line-height:1.45;padding-left:16px;position:relative;}
+  .area li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--clay);}
+
+  .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px;margin-top:var(--sp-3);}
+  .checks li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:var(--step-0);color:var(--ink-soft);line-height:1.5;}
+  .checks svg{flex:none;color:var(--sage-deep);margin-top:3px;}
+  .cert{margin-top:var(--sp-4);display:inline-flex;align-items:center;gap:12px;background:var(--sage-soft);color:var(--sage-deep);padding:14px 20px;border-radius:var(--pill);font-weight:600;}
+
+  .forwho{background:var(--paper-2);}
+  .forwho-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:var(--sp-2);}
+  .forwho .w{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;font-size:var(--step-0);color:var(--ink);line-height:1.5;box-shadow:var(--shadow-soft);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);}
+  .forwho .w:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-2);}
+  .forwho .note{margin-top:var(--sp-4);font-family:var(--serif);font-size:var(--step-2);color:var(--ink);font-weight:500;text-align:center;}
+
+  .facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:var(--sp-2);}
+  .fact{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--white);box-shadow:var(--shadow-soft);}
+  .fact .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-deep);}
+  .fact .v{font-family:var(--serif);font-size:var(--step-2);color:var(--ink);margin-top:8px;line-height:1.2;}
+  .fact .s{font-size:14px;color:var(--ink-soft);margin-top:6px;line-height:1.4;}
+  .dates{margin-top:var(--sp-3);display:flex;flex-wrap:wrap;gap:10px;}
+  .dates span{background:var(--sand);border-radius:var(--pill);padding:8px 15px;font-size:14px;color:var(--ink);font-weight:500;}
+  .dates span.intense{background:var(--clay-soft);color:var(--clay-deep);}
+
+  .invest{background:var(--espresso);color:var(--paper);}
+  .invest-card{max-width:640px;margin:0 auto;text-align:center;border:1px solid var(--line-d);border-radius:var(--radius-lg);padding:clamp(30px,4vw,48px);background:rgba(245,239,231,.03);}
+  .invest .price{font-family:var(--serif);font-size:clamp(40px,7vw,58px);color:#fff;line-height:1;}
+  .invest .price small{font-size:var(--step-0);color:var(--sage);font-family:var(--sans);}
+  .invest .sub{color:rgba(245,239,231,.75);margin-top:14px;font-size:var(--step-0);}
+  .invest .sub b{color:#EAC08E;font-weight:700;}
+  .invest .btn{margin-top:var(--sp-4);}
+
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .member{display:flex;gap:22px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-soft);}
+  .member .ph{width:104px;height:130px;flex:none;border-radius:var(--radius);overflow:hidden;background:var(--sage-soft);}
+  .member .ph img{width:100%;height:100%;object-fit:cover;}
+  .member h3{font-size:var(--step-1);font-weight:600;}
+  .member .role{color:var(--clay-deep);font-size:13.5px;font-weight:600;margin-top:3px;}
+  .member p{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin-top:10px;}
+
+  .method{background:var(--paper-2);}
+  .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,56px);align-items:center;}
+  .method ul{list-style:none;margin-top:var(--sp-2);display:flex;flex-direction:column;gap:12px;}
+  .method li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-soft);font-size:var(--step-0);line-height:1.5;}
+  .method li svg{flex:none;color:var(--sage-deep);margin-top:3px;}
+
+  /* ===== Premium-Aufwertung (R2) ===== */
+  .breath-div{display:block;width:min(520px,70vw);margin:0 auto;color:var(--clay);opacity:.6;}
+  .kicker-gold{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#875426;}
+  .kicker-gold::before{content:"";width:20px;height:1.5px;background:#C99A5B;}
+  /* Cinematic Zitat-Band */
+  .cine{position:relative;isolation:isolate;min-height:clamp(420px,64vh,620px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff;}
+  .cine .bg{position:absolute;left:0;right:0;top:-10%;bottom:-10%;z-index:-2;overflow:hidden;}
+  .cine .bg picture{display:block;width:100%;height:100%;}
+  .cine .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;will-change:transform;}
+  .cine::after{content:"";position:absolute;inset:0;z-index:-1;background:
+    radial-gradient(120% 105% at 50% 45%,rgba(26,22,19,.42),rgba(26,22,19,.8) 78%),
+    linear-gradient(180deg,rgba(26,22,19,.5),rgba(26,22,19,.62));}
+  .cine .in{max-width:min(90vw,560px);margin:0 auto;position:relative;}
+  .cine .mark{font-family:var(--serif);font-size:clamp(74px,9vw,120px);line-height:.55;color:#EAC08E;display:block;margin-bottom:6px;opacity:.92;}
+  .cine blockquote{font-family:var(--serif);font-size:clamp(28px,3.9vw,46px);line-height:1.24;font-weight:500;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.45);text-wrap:balance;}
+  .cine blockquote em{color:#EAC08E;font-style:italic;}
+  .cine .cite{margin-top:26px;font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;}
+  .cine .cite::before,.cine .cite::after{content:"";width:26px;height:1px;background:rgba(234,192,142,.55);}
+  @media (max-width:600px){
+    .nav-wave{display:none;}
+    .nav.scrolled{border-bottom-color:var(--line);}
+    .cine{min-height:clamp(440px,116vw,540px)!important;padding:var(--sp-5) 22px!important;}
+    .cine::after{background:linear-gradient(180deg,rgba(26,22,19,.28),rgba(26,22,19,.52) 50%,rgba(26,22,19,.72));}
+    .cine .bg img{object-position:50% 38%;}
+    .cine .mark{font-size:56px;margin-bottom:2px;}
+    .cine blockquote{font-size:clamp(25px,6.2vw,31px);line-height:1.3;text-shadow:0 2px 18px rgba(0,0,0,.7);}
+    .cine .cite{margin-top:20px;}
+    .ahero .facts{column-gap:22px;}
+    .ahero .facts div{border-right:none;padding-right:0;margin-right:0;}
+  }
+  /* Bild-Rahmen in Sektionen */
+  .imgframe{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);}
+  .imgframe img{width:100%;height:100%;object-fit:cover;display:block;}
+  .imgframe.tall{aspect-ratio:4/5;}
+  .begins .split{align-items:center;}
+  .begins .col-img{position:relative;}
+  .begins .col-img .tagpill{position:absolute;left:16px;bottom:16px;background:rgba(26,22,19,.72);color:#fff;font-size:13px;font-weight:500;padding:8px 14px;border-radius:var(--pill);backdrop-filter:blur(6px);}
+  /* Trustpilot-Band */
+  .proof{background:var(--paper-2);}
+  .proof .tp-head{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:var(--sp-4);flex-wrap:wrap;}
+  .proof .tp-head .stars{color:#00b67a;font-size:20px;letter-spacing:2px;}
+  .proof .tp-head b{font-family:var(--serif);font-size:var(--step-2);color:var(--ink);}
+  .proof .tp-head span{color:var(--ink-soft);font-size:15px;}
+  .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .proof .q{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-soft);}
+  .proof .q .st{color:#00b67a;font-size:14px;letter-spacing:2px;}
+  .proof .q blockquote{font-family:var(--serif);font-size:var(--step-1);line-height:1.5;color:var(--ink);margin-top:12px;}
+  .proof .q .who{margin-top:16px;font-size:14px;color:var(--ink-soft);font-weight:600;}
+  /* Team-Upgrade: Duo-Feature + Premium-Karten */
+  .team-feature{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,4.5vw,56px);align-items:center;margin-bottom:var(--sp-5);}
+  .team-feature .imgframe{aspect-ratio:3/2;}
+  .team-feature h2{font-size:var(--step-3);font-weight:500;}
+  .team-feature p{color:var(--ink-soft);margin-top:var(--sp-2);line-height:var(--lh-relaxed);}
+  .member{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:0;overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease);}
+  .member:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .member .ph{width:100%;aspect-ratio:1/1;height:auto;flex:none;border-radius:0;}
+  .member .ph img{width:100%;height:100%;object-fit:cover;}
+  .member .mbody{padding:22px 24px;}
+  .member .role{color:#875426;font-size:13px;font-weight:600;letter-spacing:.03em;margin-top:3px;}
+  /* Invest-Card Premium */
+  .invest-card{position:relative;border-color:rgba(201,154,91,.4);box-shadow:0 30px 60px -34px rgba(0,0,0,.5);}
+  .invest-card .ribbon{display:inline-block;background:rgba(201,154,91,.16);color:#E7C9A9;border:1px solid rgba(201,154,91,.4);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:var(--pill);margin-bottom:18px;}
+  .invest-incl{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:22px;}
+  .invest-incl span{display:inline-flex;align-items:center;gap:8px;color:rgba(245,239,231,.85);font-size:14.5px;}
+  .invest-incl svg{color:var(--sage);flex:none;}
+
+  .cta-final{background:linear-gradient(160deg,var(--clay-deep),#7c3f28);color:#fff;text-align:center;}
+  .cta-final h2{color:#fff;font-size:var(--step-4);font-weight:500;max-width:20ch;margin:0 auto;}
+  .cta-final p{color:rgba(255,255,255,.9);font-size:var(--step-1);margin:var(--sp-3) auto 0;max-width:46ch;line-height:var(--lh-relaxed);}
+  .cta-final .btn{margin-top:var(--sp-4);background:#fff;color:var(--clay-deep);}
+  .cta-final .btn:hover{background:var(--paper);}
+
+  .site-footer{background:var(--espresso-2);color:rgba(245,239,231,.72);padding:var(--sp-6) 0 var(--sp-4);}
+  .site-footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:var(--sp-4);border-bottom:1px solid var(--line-d);}
+  .site-footer .wm{color:#fff;} .site-footer .tag{margin-top:14px;font-size:15px;color:rgba(245,239,231,.6);max-width:34ch;line-height:1.6;}
+  .site-footer h3{font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:14px;}
+  .site-footer a{color:rgba(245,239,231,.72);font-size:15px;display:block;padding:5px 0;transition:color .2s;} .site-footer a:hover{color:#fff;}
+  .site-footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:var(--sp-4);font-size:13px;color:rgba(245,239,231,.5);}
+  .site-footer .bottom .local{display:inline-flex;align-items:center;gap:8px;} .site-footer .bottom svg{color:var(--sage);}
+
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+  .js .reveal.in{opacity:1;transform:none;}
+  .js .reveal.d1{transition-delay:.08s;} .js .reveal.d2{transition-delay:.16s;}
+  .foto .reveal{opacity:1!important;transform:none!important;}
+
+  @media (max-width:900px){
+    .ahero-grid{grid-template-columns:1fr;gap:var(--sp-4);}
+    .ahero .txt{order:1;max-width:none;} .ahero .figure{order:2;max-width:420px;}
+    .split,.method-grid,.team-grid{grid-template-columns:1fr;}
+    .team-feature,.proof-grid{grid-template-columns:1fr;gap:var(--sp-3);}
+    .cine .in{max-width:none;}
+    .area-grid{grid-template-columns:1fr;} .checks{grid-template-columns:1fr;}
+    .site-footer .top{grid-template-columns:1fr;gap:26px;}
+    .nav-divider{display:none;}
+    .nav-links{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;background:var(--paper);flex-direction:column;justify-content:center;gap:10px;transform:translateX(100%);transition:transform .4s var(--ease);z-index:110;overflow-y:auto;padding:var(--nav-h) 24px calc(env(safe-area-inset-bottom) + 24px);}
+    .nav-links.open{transform:none;}
+    .nav-links a:not(.btn){font-family:var(--serif);font-size:26px;color:var(--ink);} .nav-links a:not(.btn)::after{display:none;} .nav-links .btn{margin-top:14px;}
+    .nav-toggle{display:block;}
+    .nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .nav-toggle.open span:nth-child(2){opacity:0;}
+    .nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+    .member .ph{aspect-ratio:1/1;height:auto;}
+  }
+
+  /* ===== Feinschliff 12/2026 (gilt vor älteren Regeln gleichen Namens) ===== */
+  html{overflow-x:clip;}
+  .nav-divider{display:none;}
+  .nav.scrolled{border-bottom-color:transparent;}
+  .js .nav-wave{opacity:.75;clip-path:inset(-2px calc((1 - var(--p,0))*100%) -2px 0);transition:none;}
+  .site-footer a.wm{display:inline-flex;}
+  .site-footer .wm .lotus{width:36px;height:36px;}
+  .sterne{display:inline-block;letter-spacing:1.5px;line-height:1;background:linear-gradient(90deg,var(--st,#B4694E) 91%,rgba(44,40,36,.2) 91%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .js .reveal{transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .site-footer .bottom .atem-schalter{white-space:nowrap;} .site-footer .bottom{align-items:center;}
+  @media (max-width:560px){.cine .cite::before,.cine .cite::after{display:none;} .cine .cite{letter-spacing:.1em;font-size:12.5px;}}
+  .site-footer .atem-schalter{color:rgba(245,239,231,.72);} .site-footer .atem-schalter:hover{color:#fff;}
+  .site-footer :focus-visible,.steps :focus-visible,.ahero :focus-visible,.invest :focus-visible,.cta-final :focus-visible{box-shadow:0 0 0 3px #EAC08E;}
+  :focus-visible{box-shadow:0 0 0 3px var(--clay-deep);}
+  @media (max-width:900px){.nav-links{visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;} .nav-links.open{visibility:visible;transition:transform .4s var(--ease),visibility 0s;}
+    .nav::before{content:"";position:absolute;inset:0;background:var(--paper);z-index:-1;} .nav{background:none!important;backdrop-filter:none;}}
+
+  .ahero{padding:0;} .ahero-grid{padding:clamp(26px,4.4vw,60px) 0 clamp(20px,3vw,40px);}
+  .ahero .txt{max-width:none;} .ahero h1{max-width:13em;} .ahero p:not(.ahero-lead){max-width:46ch;} .ahero-ende{--linie-h:clamp(56px,7vw,92px);padding-bottom:12px;} .ahero-ende .linie{color:#D9A98F;opacity:.75;}
+  .ahero-ende .wrap{display:flex;justify-content:flex-end;} .ahero .atem-schalter{color:rgba(255,255,255,.78);} .ahero .atem-schalter:hover{color:#fff;}
+  .cine{background:var(--espresso);} .cine .bg{top:0;bottom:0;} .cine .bg img{will-change:auto;}
+  .cine::after{background:linear-gradient(180deg,rgba(26,22,19,.5),rgba(26,22,19,.58));}
+  .proof .tp-head .sterne{--st:#00875a;font-size:20px;color:transparent;}
+  @media (max-width:560px){.invest-card .ribbon{letter-spacing:.03em;font-size:11.5px;padding-inline:12px;}.ahero .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;}.ahero .facts div b{font-size:19px;white-space:nowrap;}.ahero .facts div span{font-size:12.5px;line-height:1.35;}}
+  .proof .q .st{display:none;} .proof .q blockquote{margin-top:0;}
+  /* Termine als Atembogen: sechs Treffen, das Intensivmodul ist der hoechste Punkt */
+  .bogenplan{position:relative;margin-top:var(--sp-5);}
+  .bogenplan .kurve{position:relative;height:130px;color:var(--clay);}
+  .bogenplan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .bogenplan path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .bogenplan .spur{color:var(--line-2);}
+  .bogenplan ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);}
+  .bogenplan li{text-align:center;padding:14px 6px 0;font-family:var(--serif);font-size:var(--step-1);line-height:1.25;color:var(--ink);font-variant-numeric:lining-nums;}
+  .bogenplan li small{display:block;font:500 13px/1.3 var(--sans);color:var(--ink-soft);margin-top:4px;}
+  .bogenplan li.intensiv{color:var(--clay-deep);} .bogenplan li.intensiv small{color:var(--clay-deep);font-weight:600;}
+  .bogenplan .hoch{display:none;}
+  .ahero-grid>*{min-width:0;}
+  @media (max-width:900px){.ahero-grid{padding-top:26px;gap:var(--sp-4);} }
+  @media (max-width:360px){.ahero .btn,.invest .btn,.cta-final .btn{padding-inline:16px;font-size:14.5px;white-space:normal;} .ahero .eyebrow{letter-spacing:.08em;}}
+  @media (max-width:700px){
+    .bogenplan{padding-left:52px;} .bogenplan .kurve{position:absolute;left:0;top:6px;bottom:6px;width:30px;height:auto;}
+    .bogenplan .quer{display:none;} .bogenplan .hoch{display:block;}
+    .bogenplan ol{grid-template-columns:1fr;gap:22px;} .bogenplan li{text-align:left;padding:0;font-size:var(--step-2);}
+  }
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}.js .reveal{opacity:1!important;transform:none!important;}.cine .bg img{transform:none!important;}}
+  @media print{.nav,.ahero .cta,form,.cta-final .btn{display:none!important;}*{box-shadow:none!important;background:#fff!important;color:#000!important;}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a href="index.html" class="wm" aria-label="emi.atmet · Startseite">
+        <svg class="lotus" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c3 2.4 4.7 5.4 4.7 8.8 0 2.8-2.1 4.9-4.7 4.9s-4.7-2.1-4.7-4.9C11.3 10.4 13 7.4 16 5z" fill="none" stroke="#B4694E" stroke-width="1.5"/><path d="M6 21c3-1.7 6.4-1.7 10-1.7s7 0 10 1.7" fill="none" stroke="#8A9A82" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>emi<b class="dot">.</b>atmet</span>
+      </a>
+      <nav class="nav-links" id="navlinks" aria-label="Hauptmenü">
+        <a href="index.html#angebot">Begleitung</a>
+        <a href="breathwork-ausbildung.html" class="active" aria-current="page">Ausbildung</a>
+        <a href="index.html#ueber">Über mich</a>
+        <a href="#bewerbung" class="btn">Erstgespräch<span class="arr" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="nav-toggle" id="navtoggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+    </div>
+    <svg class="nav-wave" viewBox="0 0 1440 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 C120 4 120 1 240 1 C360 1 360 7 480 7 C600 7 600 1 720 1 C840 1 840 7 960 7 C1080 7 1080 1 1200 1 C1320 1 1320 4 1440 4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+  </header>
+
+  <main id="main">
+    <!-- HERO, dunkler Split-Hero -->
+    <section class="ahero" aria-labelledby="ah1">
+      <div class="wrap ahero-grid">
+        <div class="txt">
+          <span class="eyebrow">Breathwork Ausbildung&nbsp;·&nbsp;Leipzig</span>
+          <h1 id="ah1">Menschen sicher durch ihre <em>Tiefe</em> begleiten.</h1>
+          <p class="ahero-lead">Irgendwann willst du nicht mehr nur selbst atmen, sondern Raum halten für andere.</p>
+          <p>Werde Breathwork&nbsp;Facilitator nach dem Standard von Art&nbsp;of&nbsp;Breath und lerne, tiefe Atemprozesse traumasensibel und sicher zu halten. Eine Ausbildung, die nicht nur deine Arbeit verändert, sondern zuerst dich&nbsp;selbst.</p>
+          <div class="cta">
+            <a href="#bewerbung" class="btn btn-lg">Jetzt Erstgespräch vereinbaren<span class="arr" aria-hidden="true">→</span></a>
+            <a href="#struktur" class="btn btn-ghost btn-lg">Ablauf &amp; Termine</a>
+          </div>
+          <div class="facts">
+            <div><b>Jan&nbsp;2027</b><span>Start in Leipzig</span></div>
+            <div><b>max. 20</b><span>Teilnehmer:innen</span></div>
+            <div><b>14</b><span>eigene Atemprozesse</span></div>
+          </div>
+        </div>
+        <figure class="figure">
+          <div class="frame">
+            <picture>
+              <source type="image/webp" srcset="assets/img/ausb-hero-520.webp 520w, assets/img/ausb-hero-780.webp 780w, assets/img/ausb-hero-1040.webp 1040w" sizes="(max-width:900px) 92vw, 440px">
+              <img src="assets/img/ausb-hero-780.jpg" width="780" height="975" alt="Emi und Rouven, die Leitung der Breathwork Ausbildung in Leipzig" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+        </figure>
+      </div>
+      <div class="ahero-ende">
+        <div class="wrap"><button type="button" class="atem-schalter" aria-pressed="false"><i aria-hidden="true"></i><span>Bewegung anhalten</span></button></div>
+        <svg class="linie " data-linie="ruhig" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C140 40 190 12 360 12 C530 12 550 68 720 68 C890 68 910 12 1080 12 C1250 12 1300 40 1440 40"/></svg>
+      </div>
+    </section>
+
+    <!-- LEAD -->
+    <section style="padding-bottom:var(--sp-5);">
+      <div class="wrap">
+        <div class="lead-block" style="max-width:66ch;">
+          <span class="kicker-gold">Warum diese Ausbildung</span>
+          <h2 class="sec-h3">Der Atem ist eines der kraftvollsten Werkzeuge, die wir haben.</h2>
+          <p>Er verbindet Körper, Nervensystem und Emotionen, und öffnet einen direkten Weg zu dem, was sich in uns nach Veränderung sehnt. Diese Ausbildung verbindet <strong>persönliche Transformation</strong>, fundiertes Wissen über Bewusstsein, Nervensystem und Trauma sowie die praktischen <strong>Facilitation-Skills</strong>, um Breathwork-Sessions sicher zu halten.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC ZITAT-BAND -->
+    <section class="cine oeffnet" data-weg=".95,.22" aria-label="Leitgedanke" style="padding:0;">
+      <div class="bg">
+        <picture>
+          <source type="image/webp" srcset="assets/img/ausb-session-840.webp 840w, assets/img/ausb-session-1280.webp 1280w" sizes="100vw">
+          <img src="assets/img/ausb-session-1280.jpg" width="1280" height="800" alt="Atembegleitung in der Ausbildung" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="wrap">
+        <div class="in">
+          <span class="mark" aria-hidden="true">&ldquo;</span>
+          <blockquote>Du kannst andere nur so tief begleiten, wie du <em>selbst</em> gegangen bist.</blockquote>
+          <div class="cite">Das Herzstück dieser Ausbildung</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEGINNT BEI DIR -->
+    <section class="begins">
+      <div class="wrap split">
+        <div class="col-img">
+          <div class="imgframe tall">
+            <picture>
+              <source type="image/webp" srcset="assets/img/emi-raum-440.webp 440w, assets/img/emi-raum-660.webp 660w" sizes="(max-width:900px) 92vw, 40vw">
+              <img src="assets/img/emi-raum-660.jpg" width="660" height="825" alt="Emi hält den Raum während einer Breathwork-Session im Studio" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <span class="tagpill">14 eigene Atemprozesse</span>
+        </div>
+        <div>
+          <span class="kicker-gold">Diese Ausbildung beginnt bei dir</span>
+          <h2 class="sec-h3">Zuerst gehst du selbst.</h2>
+          <p style="color:var(--ink-soft);margin-top:var(--sp-3);line-height:var(--lh-relaxed);">Ein großer Teil der Ausbildung besteht darin, dass du <strong>14 intensive Atemprozesse selbst durchläufst</strong>. Denn erst wenn du deine eigene Tiefe kennst, kannst du sie bei anderen halten. Wir möchten nicht, dass du Prozesse vom Blatt anleitest, sondern dass du zu einer Person wirst, die wirklich Raum halten kann.</p>
+          <ul class="checks" style="grid-template-columns:1fr;margin-top:var(--sp-3);">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Du durchläufst selbst einen echten Transformationsprozess</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Du entwickelst ein tiefes Verständnis für das, was in Prozessen geschieht</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Du lernst, individuell auf Menschen einzugehen statt nach Schema</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Du wirst zu einer Person, die sicher Raum halten kann</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LERNBEREICHE -->
+    <section class="areas">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" style="color:var(--sage);">Was du lernst</span>
+          <h2>Drei Felder, die ineinandergreifen.</h2>
+          <p class="lead">Von der Theorie des Nervensystems bis zur gehaltenen Session, praxisnah und traumasensibel.</p>
+        </div>
+        <div class="area-grid">
+          <div class="area reveal">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3c0 .6.2 1.2.5 1.7A3 3 0 0 0 6 9.5c0 .5.1 1 .3 1.4A3 3 0 0 0 5 13.5C5 15.4 6.6 17 8.5 17H12M12 2a3 3 0 0 1 3 3c0 .6-.2 1.2-.5 1.7A3 3 0 0 1 18 9.5c0 .5-.1 1-.3 1.4A3 3 0 0 1 19 13.5c0 1.9-1.6 3.5-3.5 3.5H12M12 2v20"/></svg></div>
+            <h3>Nervensystem &amp; Atem</h3>
+            <ul>
+              <li>Grundlagen des Nervensystems</li>
+              <li>wie der Atem es beeinflusst</li>
+              <li>Stressreduktion &amp; Resilienz</li>
+              <li>Selbst- und Co-Regulation</li>
+              <li>therapeutische Arbeit mit dem verbundenen Atem</li>
+              <li>Navigation von Trancezuständen</li>
+            </ul>
+          </div>
+          <div class="area reveal d1">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Facilitation &amp; Prozess</h3>
+            <ul>
+              <li>Aufbau &amp; Struktur von Sessions</li>
+              <li>Raumhaltung und Präsenz</li>
+              <li>Arbeit mit inneren Anteilen</li>
+              <li>Bodywork &amp; körperorientierte Interventionen</li>
+              <li>Umgang mit intensiven Prozessen</li>
+              <li>Musik, Raumgestaltung &amp; Setting</li>
+            </ul>
+          </div>
+          <div class="area reveal d2">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Trauma &amp; sichere Begleitung</h3>
+            <ul>
+              <li>situations- vs. entwicklungsbasiertes Trauma</li>
+              <li>wie Trauma im Nervensystem gespeichert wird</li>
+              <li>sichere Begleitung emotionaler Prozesse</li>
+              <li>Integration intensiver Erfahrungen</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NACH DER AUSBILDUNG -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Nach der Ausbildung</span>
+          <h2>Das kannst du danach.</h2>
+        </div>
+        <ul class="checks">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Breathwork-Sessions sicher und traumasensibel anleiten</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Gruppenprozesse begleiten</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Nervensystemzustände erkennen und beeinflussen</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>emotionale Prozesse im Atemraum tragen</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Breathwork in deine bestehende Arbeit integrieren</li>
+        </ul>
+        <div class="cert">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.5 7 22l5-3 5 3-1.2-8.5"/></svg>
+          Zertifikat: Breathwork Facilitator nach Art of Breath Standard
+        </div>
+      </div>
+    </section>
+
+    <!-- FÜR WEN -->
+    <section class="forwho">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Für wen</span>
+          <h2>Ist das dein Weg?</h2>
+          <p class="lead">Die Ausbildung richtet sich an Menschen, die …</p>
+        </div>
+        <div class="forwho-grid">
+          <div class="w">… Breathwork tief erfahren und verkörpern möchten</div>
+          <div class="w">… lernen wollen, sichere Räume für Atemprozesse zu halten</div>
+          <div class="w">… ihr Verständnis von Nervensystem, Emotionen und Trauma vertiefen möchten</div>
+          <div class="w">… Breathwork beruflich integrieren wollen</div>
+          <div class="w">… bereits andere begleiten und tiefer arbeiten möchten</div>
+          <div class="w">… einen intensiven Transformationsweg gehen wollen</div>
+        </div>
+        <p class="note">Du brauchst keine Vorerfahrung mit Breathwork. Wichtig sind Offenheit, Selbstreflexion und die Bereitschaft für eigene Prozesse.</p>
+      </div>
+    </section>
+
+    <!-- STRUKTUR & TERMINE -->
+    <section id="struktur">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Ablauf &amp; Termine</span>
+          <h2>Wochenendmodule in Leipzig, plus ein Intensivmodul.</h2>
+        </div>
+        <div class="facts-grid">
+          <div class="fact"><div class="k">Start</div><div class="v">16. Januar 2027</div><div class="s">Auftakt des ersten Jahrgangs</div></div>
+          <div class="fact"><div class="k">Format</div><div class="v">Wochenend&shy;module</div><div class="s">+ ein mehrtägiges Intensivmodul</div></div>
+          <div class="fact"><div class="k">Ort</div><div class="v">Klinge 22</div><div class="s">Leipzig</div></div>
+          <div class="fact"><div class="k">Gruppe</div><div class="v">max. 20</div><div class="s">Teilnehmer:innen</div></div>
+        </div>
+        <div class="bogenplan">
+          <div class="kurve" aria-hidden="true"><svg class="quer spur" viewBox="0 0 1140 130" preserveAspectRatio="none"><path d="M0 118 C40 118 55 70 95 70 C145 70 150 118 190 118 C230 118 240 70 285 70 C335 70 340 118 380 118 C420 118 430 70 475 70 C520 70 525 118 565 118 C610 118 610 8 665 8 C720 8 720 118 765 118 C805 118 815 70 855 70 C905 70 910 118 950 118 C990 118 1000 70 1045 70 C1090 70 1100 118 1140 118"/></svg><svg class="hoch spur" viewBox="0 0 30 430" preserveAspectRatio="none"><path d="M15 0 C15 30 27 30 27 60 C27 95 3 95 3 130 C3 165 27 165 27 200 C27 240 3 240 3 285 C3 330 27 330 27 370 C27 400 15 400 15 430"/></svg><svg class="quer zeichnet" data-weg=".85,.35" viewBox="0 0 1140 130" preserveAspectRatio="none"><path d="M0 118 C40 118 55 70 95 70 C145 70 150 118 190 118 C230 118 240 70 285 70 C335 70 340 118 380 118 C420 118 430 70 475 70 C520 70 525 118 565 118 C610 118 610 8 665 8 C720 8 720 118 765 118 C805 118 815 70 855 70 C905 70 910 118 950 118 C990 118 1000 70 1045 70 C1090 70 1100 118 1140 118"/></svg><svg class="hoch zeichnet" data-weg=".8,.05" viewBox="0 0 30 430" preserveAspectRatio="none"><path d="M15 0 C15 30 27 30 27 60 C27 95 3 95 3 130 C3 165 27 165 27 200 C27 240 3 240 3 285 C3 330 27 330 27 370 C27 400 15 400 15 430"/></svg></div>
+          <ol aria-label="Präsenztermine 2027">
+            <li>16.&#8239;+&#8239;17.01.</li><li>06.&#8239;+&#8239;07.02.</li><li>27.&#8239;+&#8239;28.02.</li><li class="intensiv">11. bis 14.03.<small>Intensiv</small></li><li>03.&#8239;+&#8239;04.04.</li><li>24.&#8239;+&#8239;25.04.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTITION -->
+    <section class="invest">
+      <div class="wrap">
+        <div class="invest-card">
+          <span class="ribbon">Jahrgang 2027 · begrenzt auf 20 Plätze</span>
+          <div style="font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);font-weight:600;">Investition</div>
+          <div class="price" style="margin-top:14px;">4.500&nbsp;€</div>
+          <p class="sub">Regulärer Preis</p>
+          <p class="sub" style="margin-top:16px;font-size:14px;color:rgba(245,239,231,.6);">Einmal- oder Ratenzahlung möglich.</p>
+          <div class="invest-incl">
+            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>14 eigene Atemprozesse</span>
+            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>5 Wochenendmodule + 1 Intensivmodul</span>
+            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Zertifikat nach Art of Breath Standard</span>
+          </div>
+          <a href="#bewerbung" class="btn btn-lg" style="margin-top:var(--sp-4);">Platz &amp; Konditionen anfragen<span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section>
+      <div class="wrap">
+        <div class="team-feature">
+          <div class="imgframe">
+            <picture>
+              <source type="image/webp" srcset="assets/img/team-duo-720.webp 720w, assets/img/team-duo-1040.webp 1040w" sizes="(max-width:900px) 92vw, 40vw">
+              <img src="assets/img/team-duo-1040.jpg" width="1040" height="693" alt="Emi und Rouven, die Ausbildungsleitung" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div>
+            <span class="kicker-gold">Deine Begleitung</span>
+            <h2 style="margin-top:14px;">Zwei Facilitator, ein sicherer Raum.</h2>
+            <p>Wir begleiten dich gemeinsam durch die Ausbildung, mit unterschiedlichen Schwerpunkten, aber derselben Haltung: dass du dich sicher fallen lassen kannst und Schritt für Schritt lernst, diesen Raum selbst für andere zu halten.</p>
+          </div>
+        </div>
+        <div class="team-grid">
+          <article class="member reveal">
+            <div class="ph setzt"><picture><source type="image/webp" srcset="assets/img/team-emi-360.webp 360w, assets/img/team-emi-540.webp 540w" sizes="(max-width:900px) 92vw, 340px"><img src="assets/img/team-emi-540.jpg" width="540" height="675" alt="Emily Müller" loading="lazy" decoding="async"></picture></div>
+            <div class="mbody">
+              <h3>Emi</h3>
+              <div class="role">Breathwork Facilitator</div>
+              <p>Verbindet traumasensible Atemarbeit mit Nervensystem- und Körperarbeit und schafft Räume, in denen Menschen tiefer mit sich selbst in Kontakt kommen.</p>
+            </div>
+          </article>
+          <article class="member reveal d1">
+            <div class="ph setzt"><picture><source type="image/webp" srcset="assets/img/team-rouven-360.webp 360w, assets/img/team-rouven-540.webp 540w" sizes="(max-width:900px) 92vw, 340px"><img src="assets/img/team-rouven-540.jpg" width="540" height="675" alt="Rouven" loading="lazy" decoding="async"></picture></div>
+            <div class="mbody">
+              <h3>Rouven</h3>
+              <div class="role">Breathwork Facilitator &amp; integraler Coach</div>
+              <p>Begleitet seit über sechs Jahren Menschen durch Atemprozesse, integrativ, achtsamkeitsbasiert und beziehungsorientiert, mit humanistischer Psychologie und traumaintegrativen Ansätzen.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERTRAUEN / TRUSTPILOT -->
+    <section class="proof">
+      <div class="wrap">
+        <div class="sec-head center" style="margin-inline:auto;">
+          <span class="kicker-gold" style="justify-content:center;">Vertrauen</span>
+          <h2 class="sec-h4">Menschen, die mit Emi in die Tiefe gegangen sind.</h2>
+        </div>
+        <div class="tp-head"><span class="sterne" role="img" aria-label="4,6 von 5 Sternen">★★★★★</span><b>4,6 von 5</b><span>22 Bewertungen auf Trustpilot</span></div>
+        <div class="proof-grid">
+          <div class="q">
+            <div class="st" aria-hidden="true">★★★★★</div>
+            <blockquote>„Emi hat die Gabe, einen Raum zu schaffen, in dem man offen und ehrlich über alle Themen sprechen kann. Die Sessions waren intensiv und trotzdem traumasensibel und sicher.“</blockquote>
+            <div class="who">Arthur · 6 Monate Begleitung</div>
+          </div>
+          <div class="q">
+            <div class="st" aria-hidden="true">★★★★★</div>
+            <blockquote>„Als mehrfach geladene Referentin gestaltete Emi ihre Sessions mit praxistauglichen Übungen und überzeugt durch ein natürliches, professionelles und diskretes Auftreten.“</blockquote>
+            <div class="who">Victoria · Unternehmens-Event</div>
+          </div>
+        </div>
+        <p style="text-align:center;margin-top:var(--sp-4);font-size:14.5px;color:var(--ink-soft);"><a href="https://de.trustpilot.com/review/emi-atmet.de" target="_blank" rel="noopener noreferrer" style="color:var(--clay-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Alle Bewertungen auf Trustpilot ansehen →</a></p>
+      </div>
+    </section>
+
+    <!-- ART OF BREATH -->
+    <section class="method">
+      <div class="wrap method-grid">
+        <div>
+          <span class="eyebrow">Die Methode</span>
+          <h2 class="sec-h3">Nach dem Art of Breath Standard.</h2>
+          <p style="color:var(--ink-soft);margin-top:var(--sp-3);line-height:var(--lh-relaxed);">Die Ausbildung basiert auf der Methode von Daniel Alan. Ziel ist es, Facilitators auszubilden, die sich <strong>selbst und andere sicher durch tiefe Prozesse begleiten</strong> können.</p>
+        </div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Transformierende Atemarbeit</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>moderne Traumaforschung</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Embodiment &amp; Nervensystemarbeit</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>fundiertes Facilitation-Training</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BEWERBUNG -->
+    <section class="cta-final" id="bewerbung">
+      <div class="wrap">
+        <h2>Wenn du spürst, dass dich diese Ausbildung ruft.</h2>
+        <p>Dann freuen wir uns darauf, dich kennenzulernen. Der erste Schritt ist ein unverbindliches Kennenlerngespräch, schreib uns einfach.</p>
+        <a href="index.html#kontakt" class="btn btn-lg">Jetzt Erstgespräch vereinbaren<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <a href="index.html" class="wm">
+            <svg class="lotus" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c3 2.4 4.7 5.4 4.7 8.8 0 2.8-2.1 4.9-4.7 4.9s-4.7-2.1-4.7-4.9C11.3 10.4 13 7.4 16 5z" fill="none" stroke="#C98A6E" stroke-width="1.5"/><path d="M6 21c3-1.7 6.4-1.7 10-1.7s7 0 10 1.7" fill="none" stroke="#8A9A82" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span style="color:#fff;">emi<b style="color:var(--clay);">.</b>atmet</span>
+          </a>
+          <p class="tag">Breathwork &amp; traumasensible Atembegleitung in Freiburg. Werde Facilitator, oder komm einfach für dich selbst.</p>
+        </div>
+        <div>
+          <h3>Seiten</h3>
+          <a href="index.html#angebot">Begleitung &amp; Coaching</a>
+          <a href="breathwork-ausbildung.html">Breathwork Ausbildung</a>
+          <a href="index.html#ueber">Über mich</a>
+          <a href="index.html#stimmen">Stimmen</a>
+        </div>
+        <div>
+          <h3>Kontakt &amp; Recht</h3>
+          <a href="mailto:emi.atmet@gmx.de">emi.atmet@gmx.de</a>
+          <a href="index.html#kontakt">Kontaktformular</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </div>
+      </div>
+      <div class="bottom">
+        <span>© 2026 emi.atmet · Emily Müller</span>
+        <button type="button" class="atem-schalter" aria-pressed="false"><i aria-hidden="true"></i><span>Bewegung anhalten</span></button>
+        <span class="local"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12c4-6 14-6 18 0-4 6-14 6-18 0z"/></svg>Mit Ruhe gebaut · in Freiburg geatmet</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var nav=document.getElementById('nav'),tgl=document.getElementById('navtoggle'),links=document.getElementById('navlinks');
+    var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>10);var w=nav.querySelector('.nav-wave'),h=document.documentElement;if(w)w.style.setProperty('--p',Math.min(1,window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)).toFixed(3));};onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+    function close(){links.classList.remove('open');tgl.classList.remove('open');tgl.setAttribute('aria-expanded','false');tgl.setAttribute('aria-label','Menü öffnen');}
+    tgl.addEventListener('click',function(){var open=links.classList.toggle('open');tgl.classList.toggle('open',open);tgl.setAttribute('aria-expanded',open?'true':'false');tgl.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');});
+    links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+    window.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  })();
+  (function(){
+    var els=[].slice.call(document.querySelectorAll('.reveal'));
+    if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(el){el.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px 4% 0px',threshold:0});
+    els.forEach(function(el){io.observe(el);});
+  })();
+
+
+  </script>
+  <script src="assets/atem.js" defer></script>
+</body>
+</html>
